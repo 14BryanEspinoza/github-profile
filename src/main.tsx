@@ -1,14 +1,14 @@
 // Import For StrictMode, createRoot
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 // Import For App Component
-import App from "./App.tsx";
+import App from './App.tsx';
 // Import For index.css
-import "./index.css";
+import './index.css';
 
 // Create Root For App Component
-createRoot(document.getElementById("root")!).render(
+createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 );

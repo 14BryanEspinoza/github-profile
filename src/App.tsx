@@ -1,20 +1,20 @@
 // Import For React
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 // Import For Component
-import Search from "./components/search/Search";
-import Badged from "./components/badged/Badged";
-import Repos from "./components/repo/Repos";
+import Search from './components/search/Search';
+import Badged from './components/badged/Badged';
+import Repos from './components/repo/Repos';
 // Import For Models
-import type { GitHubUser } from "./models/user";
-import type { GitHubRepo } from "./models/repos";
+import type { GitHubUser } from './models/user';
+import type { GitHubRepo } from './models/repos';
 
 // Function For App Component
 function App() {
   // UseState
-  const [searchText, setSearchText] = useState("Bryan14Saenz");
+  const [searchText, setSearchText] = useState('Bryan14Saenz');
   const [userData, setUserData] = useState<GitHubUser | undefined>(undefined);
   const [reposData, setReposData] = useState<GitHubRepo[] | undefined>(
-    undefined
+    undefined,
   );
 
   useEffect(() => {
@@ -28,14 +28,14 @@ function App() {
 
         try {
           const res = await fetch(
-            `https://api.github.com/users/${encodeURIComponent(searchText)}`
+            `https://api.github.com/users/${encodeURIComponent(searchText)}`,
           );
 
           if (res.ok) {
             const resRepos = await fetch(
               `https://api.github.com/users/${encodeURIComponent(
-                searchText
-              )}/repos`
+                searchText,
+              )}/repos`,
             );
 
             const jsonRepos = await resRepos.json();
@@ -45,7 +45,7 @@ function App() {
           const json = await res.json();
           setUserData(json);
         } catch (e) {
-          console.error("Error fetching GitHub user:", e);
+          console.error('Error fetching GitHub user:', e);
           setUserData(undefined);
           setReposData(undefined);
         }

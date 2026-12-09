@@ -8,29 +8,32 @@ const Badged = ({ userData }: Props) => {
   const displayName = userData.name ?? userData.login;
 
   return (
-    <div className="bg-[#20293A] p-6 text-white md:flex md:items-start md:justify-between md:px-12 md:pb-0">
+    <section
+      aria-label="Profile summary"
+      className="bg-[#20293A] p-6 text-white md:flex md:items-start md:justify-between md:px-12 md:pb-0"
+    >
       <div className="relative top-[-60px] left-0 h-20 w-20 overflow-hidden rounded-md bg-[#20293A] p-2 md:h-24 md:w-24">
         <img
           className="h-full w-full rounded-sm object-cover"
           src={userData.avatarUrl}
-          alt={`Avatar de ${displayName}`}
+          alt={`${displayName} avatar`}
         />
       </div>
-      <div className="flex flex-col gap-2 md:flex-row md:gap-4">
+      <dl className="flex flex-col gap-2 md:flex-row md:gap-4">
         <div className="flex w-fit gap-2 rounded-sm bg-[#111629] px-4 py-2">
-          <h2>Followers |</h2>
-          <p>{userData.followers}</p>
+          <dt>Followers</dt>
+          <dd>{userData.followers}</dd>
         </div>
         <div className="flex w-fit gap-2 rounded-sm bg-[#111629] px-4 py-2">
-          <h2>Following |</h2>
-          <p>{userData.following}</p>
+          <dt>Following</dt>
+          <dd>{userData.following}</dd>
         </div>
         <div className="flex w-fit gap-2 rounded-sm bg-[#111629] px-4 py-2">
-          <h2>Location |</h2>
-          <p>{userData.location ?? 'Sin ubicación'}</p>
+          <dt>Location</dt>
+          <dd>{userData.location ?? 'Not available'}</dd>
         </div>
-      </div>
-    </div>
+      </dl>
+    </section>
   );
 };
 

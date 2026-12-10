@@ -147,11 +147,12 @@ export const fetchGitHubProfile = async (
   username: string,
   signal?: AbortSignal,
 ): Promise<GitHubResult<GitHubProfile>> => {
-  const user = await fetchGitHubUser(username, signal);
+  const [user, repos] = await Promise.all([
+    fetchGitHubUser(username, signal),
+    fetchGitHubRepos(username, signal),
+  ]);
 
   if (!user.ok) return user;
-
-  const repos = await fetchGitHubRepos(username, signal);
 
   if (!repos.ok) return repos;
 

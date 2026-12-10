@@ -1,6 +1,17 @@
 @import 'tailwindcss';
 
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-var.woff2') format('woff2');
+}
+
 @theme {
+  --font-sans:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
   --color-surface: #20293a;
   --color-surface-muted: #111629;
   --color-card: #1c1b45;
@@ -10,10 +21,37 @@
 
 @layer base {
   html {
+    background-color: var(--color-surface);
+    color-scheme: dark;
     scroll-behavior: smooth;
   }
 
   body {
+    min-height: 100dvh;
     background-color: var(--color-surface);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(255 255 255 / 0.7);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgb(255 255 255 / 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

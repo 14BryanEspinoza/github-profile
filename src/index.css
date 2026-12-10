@@ -1,7 +1,19 @@
-/* Import For TailwindCSS */
 @import 'tailwindcss';
 
-/* Smooth Scroll */
-html {
-  scroll-behavior: smooth;
+@theme {
+  --color-surface: #20293a;
+  --color-surface-muted: #111629;
+  --color-card: #1c1b45;
+  --color-card-hover: #1e1d47;
+  --color-surface-hover: #13172b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface);
+  }
 }

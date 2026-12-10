@@ -12,7 +12,7 @@ const Repos = ({ userData, reposData }: Props) => {
   return (
     <section
       aria-labelledby="profile-name"
-      className="bg-[#20293A] px-6 py-2 text-white"
+      className="bg-surface px-6 py-2 text-white"
     >
       <h1 id="profile-name" className="text-2xl font-black">
         {displayName}
@@ -32,7 +32,7 @@ const Repos = ({ userData, reposData }: Props) => {
               href={repo.htmlUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 block rounded-lg bg-gradient-to-l from-[#1C1B45] to-[#111629] p-4 text-left transition-all duration-200 hover:from-[#1E1D47] hover:to-[#13172B]"
+              className="mt-4 block rounded-lg bg-gradient-to-l from-card to-surface-muted p-4 text-left transition-all duration-200 hover:from-card-hover hover:to-surface-hover"
             >
               <h2 className="text-xl font-normal">{repo.name}</h2>
               <p className="mt-2 text-sm text-gray-300">

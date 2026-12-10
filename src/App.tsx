@@ -27,11 +27,11 @@ const ProfileSkeleton = () => (
   <div role="status" className="px-6 py-4">
     <span className="sr-only">Loading profile…</span>
     <div aria-hidden="true" className="animate-pulse space-y-3">
-      <div className="h-6 w-40 rounded bg-[#111629]" />
-      <div className="h-4 w-64 rounded bg-[#111629]" />
+      <div className="h-6 w-40 rounded bg-surface-muted" />
+      <div className="h-4 w-64 rounded bg-surface-muted" />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 6 }).map((_, index) => (
-          <div key={index} className="h-28 rounded-lg bg-[#111629]" />
+          <div key={index} className="h-28 rounded-lg bg-surface-muted" />
         ))}
       </div>
     </div>
@@ -49,7 +49,7 @@ function App() {
     <>
       <Search searchText={searchText} onChange={setSearchText} />
 
-      <main className="min-h-[calc(100vh-10rem)] bg-[#20293A]">
+      <main className="min-h-[calc(100vh-10rem)] bg-surface">
         {status === 'idle' && (
           <p className="px-6 py-4 text-gray-300">
             Search a GitHub username to see their profile.
@@ -73,7 +73,7 @@ function App() {
             <button
               type="button"
               onClick={retry}
-              className="rounded bg-[#111629] px-4 py-2"
+              className="rounded bg-surface-muted px-4 py-2"
             >
               Try again
             </button>

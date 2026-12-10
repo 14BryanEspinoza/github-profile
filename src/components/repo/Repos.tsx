@@ -14,9 +14,9 @@ const Repos = ({ userData, reposData }: Props) => {
       aria-labelledby="profile-name"
       className="bg-surface px-6 py-2 text-white"
     >
-      <h1 id="profile-name" className="text-2xl font-black">
+      <h2 id="profile-name" className="text-2xl font-black">
         {displayName}
-      </h1>
+      </h2>
       <p className="my-2 w-1/2 text-lg text-balance">
         {userData.bio ?? 'This profile has no bio.'}
       </p>
@@ -34,7 +34,7 @@ const Repos = ({ userData, reposData }: Props) => {
               rel="noreferrer"
               className="mt-4 block rounded-lg bg-gradient-to-l from-card to-surface-muted p-4 text-left transition-all duration-200 hover:from-card-hover hover:to-surface-hover"
             >
-              <h2 className="text-xl font-normal">{repo.name}</h2>
+              <h3 className="text-xl font-normal">{repo.name}</h3>
               <p className="mt-2 text-sm text-gray-300">
                 {repo.description ?? 'No description provided.'}
               </p>
@@ -61,7 +61,7 @@ const Repos = ({ userData, reposData }: Props) => {
                 </div>
                 <time
                   dateTime={repo.updatedAt}
-                  className="text-xs text-gray-500"
+                  className="text-xs text-gray-400"
                 >
                   {new Date(repo.updatedAt).toLocaleDateString('en')}
                 </time>

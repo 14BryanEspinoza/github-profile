@@ -17,6 +17,10 @@ const Badged = ({ userData }: Props) => {
           className="h-full w-full rounded-sm object-cover"
           src={userData.avatarUrl}
           alt={`${displayName} avatar`}
+          width={96}
+          height={96}
+          loading="lazy"
+          decoding="async"
         />
       </div>
       <dl className="flex flex-col gap-2 md:flex-row md:gap-4">

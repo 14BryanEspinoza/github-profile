@@ -47,6 +47,7 @@ function App() {
 
   return (
     <>
+      <h1 className="sr-only">GitHub Profile</h1>
       <Search searchText={searchText} onChange={setSearchText} />
 
       <main className="min-h-[calc(100vh-10rem)] bg-surface">

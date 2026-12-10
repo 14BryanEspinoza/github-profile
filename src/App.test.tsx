@@ -51,9 +51,12 @@ describe('App', () => {
     render(<App />);
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'The Octocat' }),
+      await screen.findByRole('heading', { level: 2, name: 'The Octocat' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /alpha/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'GitHub Profile' }),
+    ).toBeInTheDocument();
   });
 
   it('announces a skeleton while the request is in flight', async () => {
@@ -74,7 +77,7 @@ describe('App', () => {
     });
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'The Octocat' }),
+      await screen.findByRole('heading', { level: 2, name: 'The Octocat' }),
     ).toBeInTheDocument();
   });
 
@@ -104,6 +107,32 @@ describe('App', () => {
     );
   });
 
+  it('shows a message for an unexpected payload', async () => {
+    mockedFetchProfile.mockResolvedValue({
+      ok: false,
+      error: { kind: 'invalid-response' },
+    });
+
+    render(<App />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /unexpected response/i,
+    );
+  });
+
+  it('shows the status code for an unexpected error', async () => {
+    mockedFetchProfile.mockResolvedValue({
+      ok: false,
+      error: { kind: 'unexpected', status: 502 },
+    });
+
+    render(<App />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /error \(502\)/i,
+    );
+  });
+
   it('retries after a rate-limit error', async () => {
     mockedFetchProfile
       .mockResolvedValueOnce({
@@ -121,7 +150,7 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: /try again/i }));
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'The Octocat' }),
+      await screen.findByRole('heading', { level: 2, name: 'The Octocat' }),
     ).toBeInTheDocument();
     expect(mockedFetchProfile).toHaveBeenCalledTimes(2);
   });

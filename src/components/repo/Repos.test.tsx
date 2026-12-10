@@ -31,7 +31,7 @@ describe('Repos', () => {
     render(<Repos userData={user} reposData={[repo]} />);
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'The Octocat' }),
+      screen.getByRole('heading', { level: 2, name: 'The Octocat' }),
     ).toBeInTheDocument();
     expect(screen.getByText('A friendly octopus.')).toBeInTheDocument();
   });

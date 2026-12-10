@@ -229,14 +229,49 @@ describe('fetchGitHubProfile', () => {
     expect(result.data.repos).toHaveLength(1);
   });
 
-  it('does not request repositories when the user is missing', async () => {
+  it('requests the user and repositories in parallel', async () => {
+    const fetchMock = mockFetch((input) => {
+      const url = String(input);
+
+      return url.endsWith('/repos?per_page=100')
+        ? jsonResponse([repoPayload()])
+        : jsonResponse(USER_PAYLOAD);
+    });
+
+    const result = await fetchGitHubProfile('octocat');
+
+    expect(result.ok).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('returns the not-found error even when repositories also fail', async () => {
     const fetchMock = mockFetch(() =>
       jsonResponse({ message: 'Not Found' }, { status: 404 }),
     );
 
     const result = await fetchGitHubProfile('ghost');
 
-    expect(result.ok).toBe(false);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(result).toEqual({
+      ok: false,
+      error: { kind: 'not-found', username: 'ghost' },
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('reports an invalid repository payload', async () => {
+    mockFetch((input) => {
+      const url = String(input);
+
+      return url.endsWith('/repos?per_page=100')
+        ? jsonResponse([{ id: 'not-a-number' }])
+        : jsonResponse(USER_PAYLOAD);
+    });
+
+    const result = await fetchGitHubProfile('octocat');
+
+    expect(result).toEqual({
+      ok: false,
+      error: { kind: 'invalid-response' },
+    });
   });
 });
